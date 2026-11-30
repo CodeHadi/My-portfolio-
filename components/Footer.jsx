@@ -1,56 +1,60 @@
 import Link from "next/link";
-import Image from "next/image";
+import { FaEnvelope } from "react-icons/fa6";
 import { profile, socials } from "@/lib/data";
-
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/services", label: "Services" },
-  { href: "/projects", label: "Projects" },
-  { href: "/contact", label: "Contact" },
-];
 
 export default function Footer() {
   return (
-    <footer className="relative z-10 mt-10 border-t border-white/10">
-      <div className="mx-auto max-w-6xl px-6 py-12 flex flex-col items-center gap-8 md:flex-row md:justify-between">
-        <Link href="/" className="flex items-center gap-3">
-          <Image src="/logo.svg" alt="Abdul Hadi logo" width={36} height={36} className="h-9 w-9" />
-          <span className="text-lg font-bold">{profile.name}</span>
-        </Link>
+    <footer className="relative z-10 border-t border-white/10 bg-[#09090d]">
+      <div className="mx-auto flex max-w-6xl flex-col gap-7 px-6 py-8 sm:flex-row sm:items-center sm:justify-between md:px-12">
+        <div className="text-center sm:text-left">
+          <p className="text-xl font-semibold tracking-tight text-white">{profile.name}</p>
+          <p className="mt-2 inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/[0.06] px-3 py-1 text-xs text-emerald-300">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+            Open for client work
+          </p>
+        </div>
 
-        <ul className="flex flex-wrap justify-center gap-6 text-white/70">
-          {links.map((l) => (
-            <li key={l.href}>
-              <Link href={l.href} className="hover:text-cyan-400 transition-colors duration-500">
-                {l.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        <div className="flex gap-3">
-          {socials.map(({ name, href, icon: Icon, color }) => (
-            <a
-              key={name}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={name}
-              style={{
-                "--brand": color,
-                transition: "color 1s ease, background-color 1.5s ease, border-color 1.5s ease",
-              }}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white/70 hover:text-white hover:bg-[var(--brand)] hover:border-[var(--brand)]"
-            >
-              <Icon />
-            </a>
-          ))}
+        <div className="flex flex-col items-center gap-4 sm:flex-row">
+          <nav aria-label="Social links" className="flex gap-3">
+            {socials.map(({ name, href, icon: Icon, color }) => (
+              <a
+                key={name}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={name}
+                title={name}
+                style={{ "--brand": color }}
+                className="social-icon flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/60 transition-colors duration-300 hover:border-[var(--brand)] hover:bg-[var(--brand)] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+              >
+                <Icon />
+              </a>
+            ))}
+          </nav>
+          <Link
+            href="/contact"
+            className="button-primary inline-flex rounded-lg px-5 py-2.5 text-sm font-semibold transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+          >
+            Start a project
+          </Link>
         </div>
       </div>
-      <p className="border-t border-white/10 py-5 text-center text-sm text-white/50">
-        © {new Date().getFullYear()} {profile.name}. Built with Next.js and Framer Motion.
-      </p>
+
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 py-4 text-xs text-white/45 sm:flex-row md:px-12">
+          <p>Copyright {new Date().getFullYear()} {profile.name}. All rights reserved.</p>
+          <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-5">
+            <a
+              href={`mailto:${profile.email}`}
+              className="inline-flex items-center gap-2 transition-colors hover:text-cyan-300"
+            >
+              <FaEnvelope aria-hidden="true" />
+              {profile.email}
+            </a>
+            <p>Karachi, Pakistan</p>
+          </div>
+        </div>
+      </div>
     </footer>
   );
 }

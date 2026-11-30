@@ -2,10 +2,10 @@ import Link from "next/link";
 
 export default function MoreLink({ href, children }) {
   return (
-    <div className="text-center pb-10">
+    <div className="pb-8 text-center">
       <Link
         href={href}
-        className="inline-block rounded-lg border border-cyan-400 px-6 py-3 text-cyan-400 hover:bg-cyan-400 hover:text-black transition-colors duration-500"
+        className="button-secondary inline-flex items-center rounded-lg px-5 py-2.5 text-sm font-medium"
       >
         {children}
       </Link>

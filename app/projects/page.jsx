@@ -1,7 +1,10 @@
 import PageHeader from "@/components/PageHeader";
 import Projects from "@/components/Projects";
 
-export const metadata = { title: "Projects | Abdul Hadi" };
+export const metadata = {
+  title: "Projects | Abdul Hadi",
+  description: "Selected web and creative projects by Abdul Hadi.",
+};
 
 export default function ProjectsPage() {
   return (
@@ -10,7 +13,7 @@ export default function ProjectsPage() {
         eyebrow="Portfolio"
         title="My"
         highlight="Projects"
-        text="A selection of things I have designed and built."
+        text="Selected work across web development and digital media."
       />
       <Projects showTitle={false} />
     </main>

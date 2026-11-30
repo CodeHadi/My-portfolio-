@@ -16,7 +16,7 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden px-6 pt-20"
+      className="relative flex min-h-[90vh] items-center justify-center overflow-hidden px-6 pb-16 pt-24 md:min-h-screen"
     >
       <div className="absolute inset-0 grid-bg opacity-60" />
       <motion.div
@@ -37,33 +37,33 @@ export default function Hero() {
 
         <motion.p
           {...fade(0.25)}
-          className="text-cyan-400 font-semibold tracking-widest uppercase text-sm mb-4"
+          className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-cyan-300 md:text-sm"
         >
-          Hello, I am
+          Hello, I&apos;m
         </motion.p>
 
-        <motion.h1 {...fade(0.4)} className="text-5xl md:text-7xl font-bold mb-5">
+        <motion.h1 {...fade(0.4)} className="mb-5 text-5xl font-bold tracking-tight md:text-7xl">
           {profile.name}
         </motion.h1>
 
-        <motion.p {...fade(0.55)} className="text-2xl md:text-3xl font-semibold mb-6 h-10">
+        <motion.p {...fade(0.55)} className="mb-5 min-h-9 text-xl font-semibold md:text-2xl">
           <Typing words={profile.roles} />
         </motion.p>
 
-        <motion.p {...fade(0.7)} className="text-white/70 text-lg max-w-xl mx-auto mb-10">
+        <motion.p {...fade(0.7)} className="mx-auto mb-9 max-w-xl text-base leading-7 text-white/65 md:text-lg">
           {profile.intro}
         </motion.p>
 
         <motion.div {...fade(0.85)} className="flex flex-wrap justify-center gap-4">
           <Link
             href="/projects"
-            className="rounded-lg bg-gradient-to-r from-cyan-400 to-violet-500 px-7 py-3 font-semibold text-black hover:scale-105 transition-transform duration-300"
+            className="button-primary inline-flex rounded-lg px-7 py-3 font-semibold transition-transform duration-300 hover:scale-105"
           >
             View My Work
           </Link>
           <Link
             href="/contact"
-            className="rounded-lg border border-white/20 px-7 py-3 font-semibold hover:border-cyan-400 hover:text-cyan-400 transition-colors duration-500"
+            className="button-secondary rounded-lg px-7 py-3 font-semibold"
           >
             Contact Me
           </Link>

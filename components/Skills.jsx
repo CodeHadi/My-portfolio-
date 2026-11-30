@@ -10,7 +10,7 @@ export default function Skills() {
         {list.map((s, i) => (
           <span
             key={i}
-            className="whitespace-nowrap rounded-full border border-white/15 bg-white/5 px-6 py-2 text-white/80 hover:border-cyan-400 hover:text-cyan-400 transition-colors duration-500"
+            className="skill-text whitespace-nowrap rounded-full border border-white/15 bg-white/5 px-6 py-2 text-white/80 hover:border-cyan-400 hover:text-cyan-400 transition-colors duration-500"
           >
             {s}
           </span>
