@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import { profile } from "@/lib/data";
 
 const services = ["Web Development", "Video Editing", "AI Agents", "Something else"];
 
@@ -15,19 +14,44 @@ export default function ContactForm() {
     serviceDetails: "",
     message: "",
   });
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState("idle");
 
   const update = (field) => (e) => setForm({ ...form, [field]: e.target.value });
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-    const requestedService = form.service === "Something else" ? form.serviceDetails : form.service;
-    const subject = `${requestedService} inquiry from ${form.name}`;
-    const body = `Name: ${form.name}\nEmail: ${form.email}\nService: ${requestedService}\n\n${form.message}`;
-    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    setStatus("sending");
+
+    const requestedService =
+      form.service === "Something else" ? form.serviceDetails : form.service;
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          service: requestedService,
+          message: form.message,
+        }),
+      });
+
+      if (res.ok) {
+        setStatus("success");
+        setForm({
+          name: "",
+          email: "",
+          service: services[0],
+          serviceDetails: "",
+          message: "",
+        });
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
   }
 
   return (
@@ -37,7 +61,7 @@ export default function ContactForm() {
     >
       <div className="mb-2">
         <h2 className="text-2xl font-semibold tracking-tight">Send me a message</h2>
-        <p className="mt-2 text-sm leading-6 text-white/55">Fill out the form and your email app will open with the details ready.</p>
+        <p className="mt-2 text-sm leading-6 text-white/55">Fill out the form and I will get back to you soon.</p>
       </div>
 
       <div className="grid gap-5 md:grid-cols-2">
@@ -90,14 +114,21 @@ export default function ContactForm() {
 
       <button
         type="submit"
-        className="button-primary w-full rounded-lg py-3 font-semibold transition-opacity hover:opacity-90"
+        disabled={status === "sending"}
+        className="button-primary w-full rounded-lg py-3 font-semibold transition-opacity hover:opacity-90 disabled:opacity-60"
       >
-        Prepare email
+        {status === "sending" ? "Sending..." : "Send message"}
       </button>
 
-      {sent && (
+      {status === "success" && (
         <p className="rounded-lg border border-cyan-400/40 bg-cyan-400/10 px-4 py-3 text-cyan-300">
-          Your email app should open with the message ready. Just press send there.
+          Message sent! I will get back to you soon.
+        </p>
+      )}
+
+      {status === "error" && (
+        <p className="rounded-lg border border-red-400/40 bg-red-400/10 px-4 py-3 text-red-300">
+          Something went wrong. Please try again or email me directly.
         </p>
       )}
     </form>
